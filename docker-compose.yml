@@ -1,0 +1,44 @@
+services:
+  db:
+    build: ./database
+    image: ${DOCKERHUB_USERNAME:-mvvfaa}/notes-db:latest
+    environment:
+      POSTGRES_DB: notesdb
+      POSTGRES_USER: notes_user
+      POSTGRES_PASSWORD: notes_pass
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # keeps data after containers are removed
+    networks: [appnet]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U notes_user -d notesdb"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    image: ${DOCKERHUB_USERNAME:-mvvfaa}/notes-backend:latest
+    environment:
+      DB_HOST: db
+      POSTGRES_DB: notesdb
+      POSTGRES_USER: notes_user
+      POSTGRES_PASSWORD: notes_pass
+      SECRET_KEY: lab-only-secret-key
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [appnet]
+
+  frontend:
+    build: ./frontend
+    image: ${DOCKERHUB_USERNAME:-mvvfaa}/notes-frontend:latest
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks: [appnet]
+
+networks:
+  appnet:
+
+volumes:
+  pgdata:

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes | Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="notes">
+  <header class="site-header">
+    <a class="brand" href="dashboard.html">NoteSpace</a>
+    <nav class="navigation" aria-label="Main navigation">
+      <a id="nav-dashboard" href="dashboard.html">Dashboard</a>
+      <a id="nav-notes" href="notes.html">Notes</a>
+      <a id="nav-logout" href="#">Logout</a>
+    </nav>
+  </header>
+  <main class="page-shell">
+    <div id="flash-message" class="flash-stack" aria-live="polite"></div>
+    <section class="panel form-panel">
+      <h2>Add a note</h2>
+      <form id="note-form" class="note-form">
+        <div class="form-field">
+          <label for="note-title">Title</label>
+          <input id="note-title" type="text" maxlength="200" required>
+        </div>
+        <div class="form-field">
+          <label for="note-category">Category</label>
+          <select id="note-category">
+            <option>Work</option><option>Personal</option><option>Study</option>
+          </select>
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="note-content">Content</label>
+          <textarea id="note-content" rows="4" required></textarea>
+        </div>
+        <div class="form-field-wide">
+          <button id="add-note-btn" class="button button-primary" type="submit">Add note</button>
+        </div>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>All notes</h2>
+      <div class="table-wrap">
+        <table id="notes-table">
+          <thead><tr><th>Title</th><th>Category</th><th>Content</th><th>Created</th><th>Action</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
