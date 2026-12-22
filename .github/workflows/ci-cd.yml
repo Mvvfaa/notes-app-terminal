@@ -75,3 +75,10 @@ jobs:
           kubectl port-forward svc/frontend 8080:80 &
           sleep 5
           python tests/selenium_test.py http://localhost:8080
+
+      - name: Show why it failed
+        if: failure()
+        run: |
+          kubectl get pods
+          kubectl describe pods -l app=backend
+          kubectl logs -l app=backend --tail=50
