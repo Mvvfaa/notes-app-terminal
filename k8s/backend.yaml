@@ -10,6 +10,7 @@ spec:
     metadata:
       labels: { app: backend }
     spec:
+      enableServiceLinks: false
       containers:
         - name: backend
           image: mvvfaa/notes-backend:latest
